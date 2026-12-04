@@ -1,0 +1,29 @@
+# API & Core
+fastapi==0.165.1
+uvicorn==0.55.0
+pydantic==2.14.4
+
+# Data & Migrations
+sqlalchemy==2.1.9
+alembic==1.20.1
+psycopg[binary]==3.3.9
+
+# Communication & Caching
+redis==8.2.0
+
+# Execution Layer (Workers)
+langgraph==1.2.25
+langgraph-checkpoint-postgres==3.2.1
+langchain-core==1.9.0
+langchain-openai==1.8.6
+langchain-ollama==1.2.0
+langchain-mcp-adapters==0.3.2
+
+# Observability
+langfuse==5.3.0
+
+# Dev & Testing
+pytest==9.2.0
+pytest-asyncio==1.5.0
+playwright==1.65.3
+pip-audit==2.10.1
