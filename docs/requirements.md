@@ -5,7 +5,7 @@ Version: 1.2\
 Status: Draft\
 Last updated: 2026-12-04\
 Architecture baseline: Durable state (PostgreSQL) + allow-listed MCP tools (MVP); isolated Docker code sandbox in G3\
-See also: [Platform Overview & Tech Stack](overview.md)
+See also: [Platform Overview & Tech Stack](overview.md) | [Core Contracts](contracts.md)
 
 ## Changelog
 ---
