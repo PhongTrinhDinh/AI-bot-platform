@@ -1,0 +1,36 @@
+model_list:
+  # Local LLM running on Linux host (Ollama / vLLM via host.docker.internal)
+  - model_name: local-fast
+    litellm_params:
+      model: ollama/llama3.2
+      api_base: os.environ/OLLAMA_API_BASE
+
+  # Cloud fallback / smart model
+  - model_name: cloud-default
+    litellm_params:
+      model: openai/gpt-4o-mini
+      api_key: os.environ/OPENAI_API_KEY
+
+router_settings:
+  routing_strategy: simple-shuffle
+  num_retries: 2
+  timeout: 30
+  fallbacks:
+    - local-fast: ["cloud-default"]
+
+litellm_settings:
+  # Layer 1: structured JSON logs to Docker stdout
+  json_logs: true
+  redact_user_api_key_info: true
+  # NFR-2.2: Redis-backed prompt/response caching
+  cache: true
+  cache_params:
+    type: redis
+    host: os.environ/REDIS_HOST
+    port: os.environ/REDIS_PORT
+  # Phase 2 / Post-MVP: uncomment when running `docker compose --profile post-mvp up -d`
+  # success_callback: ["langfuse"]
+  # failure_callback: ["langfuse"]
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY

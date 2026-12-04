@@ -1,0 +1,16 @@
+# Caddy Reverse Proxy (NFR-1.4)
+# Set CADDY_DOMAIN=your.domain.com in .env for automatic HTTPS.
+# When exposing publicly, uncomment basic_auth with a bcrypt hash from `caddy hash-password`.
+{$CADDY_DOMAIN::80} {
+	# basic_auth {
+	# 	admin $2a$14$REPLACE_WITH_CADDY_HASH_PASSWORD
+	# }
+
+	handle /api/* {
+		reverse_proxy host.docker.internal:8000
+	}
+
+	handle {
+		reverse_proxy host.docker.internal:3000
+	}
+}
