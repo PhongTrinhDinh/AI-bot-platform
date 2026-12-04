@@ -1,5 +1,7 @@
 ## 1. Database Architecture Overview (`platform_db`)
 
+See also: [Core Contracts](contracts.md) | [Requirements](requirements.md)
+
 | Table Name | Columns | Description |
 | --- | --- | --- |
 | **`bots`** | `id`, `current_version_id`, `name`, `description`, `status`, `paused_reason`, `budget_limit`, `budget_period`, `litellm_key_id`, `created_at`, `updated_at` | Stores the main profile, status, and budget limits for each AI bot. |
