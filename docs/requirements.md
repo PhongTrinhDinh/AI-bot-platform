@@ -1,10 +1,10 @@
 # Functional Requirements Document (FRD)
 ---
 
-Version: 1.1\
+Version: 1.2\
 Status: Draft\
 Last updated: 2026-12-04\
-Architecture baseline: Durable state (PostgreSQL) + isolated Docker containers for tool execution\
+Architecture baseline: Durable state (PostgreSQL) + allow-listed MCP tools (MVP); isolated Docker code sandbox in G3\
 See also: [Platform Overview & Tech Stack](overview.md)
 
 ## Changelog
@@ -12,6 +12,7 @@ See also: [Platform Overview & Tech Stack](overview.md)
 
 | Version | Date | Changes |
 | --- | --- | --- |
+| 1.2 | 2026-12-04 | Scoped FRs and NFRs to Single-User MVP (default workspace, Caddy Basic Auth, Dozzle, LiteLLM virtual keys & fallback, Redis tool-result caching, LangGraph HITL `interrupt()`), deferring multi-tenant RLS, Better Auth, LLM-as-judge, and G3 Docker sandbox to Post-MVP |
 | 1.1 | 2026-12-04 | Docker-only baseline (SmolVM moved to "not now"); 4 roles (Platform Admin, Open User, Company Admin, Company User) with Open User as the G1 focus; multi-tenant workspaces and open sign-up; tenants bring their own model API keys or use the platform-hosted local model; per-tenant data policy and data privacy NFR; bot versions saved from M1; Work Reminder defined as Triage → Action (HITL) → Notifier; G1 integrations (Gmail, Google Calendar, Telegram, Zalo); G3 starts after G1 is done (not optional); Better Auth chosen for login |
 | 1.0 | — | First draft |
 
