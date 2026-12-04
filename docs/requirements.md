@@ -25,13 +25,14 @@ The system decouples agent state (stored durably in PostgreSQL) from tool execut
 ## Tech stack
 ---
 
-| Layer | Components & Tech | Core Responsibility |
+| Layer | Components & Tech | Pinned Versions & Notes |
 | --- | --- | --- |
-| **1. UI & Orchestration** | Next.js (App Router), FastAPI (Async) | Manage 5–10 agents, handle login, receive requests, check semantic cache, and stream live responses to the UI via SSE |
-| **2. Communication Spine** | Redis Streams, Redis Pub/Sub | Separate the API from workers. Streams distribute heavy tasks reliably (with retries); Pub/Sub sends live tokens and tool status back to the API |
-| **3. Execution Layer (Workers)** | LangGraph (Python), Node.js Sandbox, DeepSeek Harness (DSH) | LangGraph runs business workflows, RAG, and API calls. DSH handles autonomous shell, file, coding, and DevOps tasks inside isolated containers |
-| **4. Data & Caching** | Redis Stack, PostgreSQL, Persistent Volume | 4 Redis cache layers (Session, Semantic, Tool Result, Prompt/KV) cut latency and token costs. PostgreSQL saves workflow checkpoints; Volume stores sandbox logs |
-| **5. LLM Gateway & Optimization** | LiteLLM Proxy (Cloud + vLLM), Langfuse | LiteLLM manages API keys, budget caps, cloud/local routing, and fallbacks; Langfuse tracks observability |
+| **1. UI & Orchestration** | Next.js (App Router), FastAPI (Async) | Next.js 16.5.0, React 19.3.1, TypeScript 6.0.3, Tailwind CSS 4.3.5, shadcn CLI 4.24.0; FastAPI 0.165.1, Uvicorn 0.55.0, Pydantic 2.14.4; Better Auth 1.7.29 (optional for login) |
+| **2. Communication Spine** | Redis Streams, Redis Pub/Sub | Redis 8.10 (`redis:8.10`), redis-py 8.2.0 |
+| **3. Execution Layer (Workers)** | LangGraph (Python), Custom Harness (G1–G2, Node.js Sandbox), DeepSeek Harness (G3) | LangGraph 1.2.25, langgraph-checkpoint-postgres 3.2.1, langchain-core 1.9.0, langchain-openai 1.8.6, langchain-ollama 1.2.0, langchain-mcp-adapters 0.3.2; DeepSeek Harness TBD at G3 (0.2.2-rc.5 as of Dec 4, 2026) |
+| **4. Data & Caching** | Redis Stack, PostgreSQL, Persistent Volume | PostgreSQL 18.7 (`postgres:18.7`), SQLAlchemy 2.1.9, Alembic 1.20.1, psycopg 3.3.9; Redis 8.10 (includes Redis Stack features) |
+| **5. LLM Gateway & Observability** | LiteLLM Proxy (Cloud + vLLM/Ollama), Langfuse | LiteLLM 1.112.1 (official image only; avoid hacked 1.82.7, 1.82.8, 1.107.0), vLLM 0.34.0, Ollama 0.40.19; Langfuse Python SDK 5.3.0 (server version TBD at M3) |
+| **6. Dev Environment** | Python, Node.js, Package Managers, Docker, Reverse Proxy, Testing | Python 3.12, uv 0.13.12, Node.js 26 LTS, pnpm 12.26.0, Docker Engine + Compose v2, Caddy 2.11, pytest 9.2.0, pytest-asyncio 1.5.0, Playwright 1.65 (Python 1.65.3, `@playwright/test` 1.65.2), pip-audit 2.10.1 |
 
 
 ## Functional Requirements
